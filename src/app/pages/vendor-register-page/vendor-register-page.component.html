@@ -1,0 +1,130 @@
+<main class="vendor-page">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-card">
+        <p class="eyebrow">Vendor onboarding</p>
+        <h1>List your wedding business on A2Z Shaadi.</h1>
+        <p>
+          Bring photographers, venues, decorators, makeup artists, caterers, planners, and
+          other wedding experts into one marketplace experience built for discovery and lead
+          generation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container vendor-layout">
+    <section class="vendor-info-panel">
+      <div class="vendor-info-content">
+        <p class="eyebrow">Why join</p>
+        <h1>Turn your profile into a premium lead magnet.</h1>
+        <p>
+          This onboarding page is designed for a marketplace like WedMeGood, but branded as
+          A2Z Shaadi and structured for your future Angular backend.
+        </p>
+
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <strong>Qualified leads</strong>
+            <span>Reach couples actively searching by city, category, and budget.</span>
+          </article>
+          <article class="benefit-card">
+            <strong>Better profile presentation</strong>
+            <span>Show pricing cues, service highlights, and gallery-ready content.</span>
+          </article>
+          <article class="benefit-card">
+            <strong>Ready to scale</strong>
+            <span>Add dashboards, paid plans, reviews, and analytics in later versions.</span>
+          </article>
+        </div>
+
+        <div class="divider"></div>
+
+        <ul class="benefit-list">
+          <li>Accept leads from wedding cities across India</li>
+          <li>Showcase your service category and package range</li>
+          <li>Prepare for profile approval and verification workflows</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="auth-panel auth-panel--form">
+      <div class="form-shell">
+        <a class="text-link" routerLink="/">Back to home</a>
+        <h2>Register your business</h2>
+        <p class="form-note">
+          Fill in your vendor details to create a marketplace-ready profile and start receiving
+          wedding inquiries.
+        </p>
+
+        <form class="form-stack">
+          <div class="form-grid">
+            <div class="field">
+              <label for="business-name">Business name</label>
+              <input id="business-name" type="text" placeholder="Business or studio name">
+            </div>
+
+            <div class="field">
+              <label for="vendor-category">Category</label>
+              <select id="vendor-category">
+                <option>Photographer</option>
+                <option>Venue</option>
+                <option>Makeup Artist</option>
+                <option>Decorator</option>
+                <option>Caterer</option>
+                <option>Wedding Planner</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vendor-city">City</label>
+              <input id="vendor-city" type="text" placeholder="Primary service city">
+            </div>
+
+            <div class="field">
+              <label for="price-range">Starting price</label>
+              <input id="price-range" type="text" placeholder="Example: INR 25,000">
+            </div>
+
+            <div class="field">
+              <label for="phone-number">Phone number</label>
+              <input id="phone-number" type="tel" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="field">
+              <label for="instagram">Instagram or website</label>
+              <input id="instagram" type="text" placeholder="https://instagram.com/yourbrand">
+            </div>
+
+            <div class="field full-span">
+              <label for="services">Services offered</label>
+              <input
+                id="services"
+                type="text"
+                placeholder="Engagement, haldi, mehndi, wedding, reception, destination events"
+              >
+            </div>
+
+            <div class="field full-span">
+              <label for="about-business">About your business</label>
+              <textarea
+                id="about-business"
+                rows="5"
+                placeholder="Tell couples about your style, strengths, experience, and booking process"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="helper-row">
+            <label>
+              <input type="checkbox">
+              I agree to be contacted about profile approval and listing activation
+            </label>
+          </div>
+
+          <button class="btn btn-primary" type="button">Submit vendor application</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>

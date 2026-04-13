@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendors</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    h1 {
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .vendor-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .rating {
+      color: orange;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    /* Themes */
+    body.dj { background: #adf8f5; color: white; }
+    body.mehndi { background: #e6ffe6; }
+    body.decor { background: #fff0f5; }
+    body.makeup { background: #fff8f0; }
+    body.photography { background: #f0f8ff; }
+    body.catering { background: #fffbe6; }
+
+    /* Search UI */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="title">Vendors</h1>
+
+<!-- 🔍 FILTER UI -->
+<div class="filters">
+  <input type="text" id="searchBox" placeholder="Search vendors...">
+  <input type="text" id="cityBox" placeholder="Filter by city...">
+</div>
+
+<div class="vendor-list" id="vendorList"></div>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, onSnapshot } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 📌 URL params
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type");
+
+const searchBox = document.getElementById("searchBox");
+const cityBox = document.getElementById("cityBox");
+
+if (!type) {
+  document.getElementById("title").innerText = "No category selected";
+  throw new Error("No category in URL");
+}
+
+// UI setup
+document.getElementById("title").innerText = type + " Vendors";
+document.body.classList.add(type);
+
+const vendorList = document.getElementById("vendorList");
+
+let allVendors = [];
+
+// 🔥 REAL-TIME FIRESTORE
+onSnapshot(collection(db, "vendors"), (snapshot) => {
+
+  allVendors = [];
+  vendorList.innerHTML = "";
+
+  snapshot.forEach((doc) => {
+    const v = doc.data();
+
+    const vendorCategory = (v.category || "").toLowerCase().trim();
+    const selectedCategory = type.toLowerCase().trim();
+
+    const matchCategory = vendorCategory === selectedCategory;
+
+    if (matchCategory) {
+      allVendors.push({ id: doc.id, ...v });
+    }
+  });
+
+  render(allVendors);
+});
+
+// 🎨 RENDER FUNCTION
+function render(vendors) {
+  vendorList.innerHTML = "";
+
+  const searchValue = searchBox.value.toLowerCase();
+  const cityValue = cityBox.value.toLowerCase();
+
+  const filtered = vendors.filter(v => {
+    const matchSearch =
+      v.name?.toLowerCase().includes(searchValue) ||
+      v.city?.toLowerCase().includes(searchValue);
+
+    const matchCity =
+      !cityValue || v.city?.toLowerCase().includes(cityValue);
+
+    return matchSearch && matchCity;
+  });
+
+  if (filtered.length === 0) {
+    vendorList.innerHTML = "<h2>No vendors found</h2>";
+    return;
+  }
+
+  filtered.forEach((v) => {
+    const imgSrc = v.imageUrl || v.image || "https://via.placeholder.com/300";
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img src="${imgSrc}">
+      <h3>${v.name || "No Name"}</h3>
+      <p>${v.city || "No City"}</p>
+      <p>₹${v.price || "N/A"}</p>
+      <div class="rating">⭐ ${v.rating || "4.5"}</div>
+    `;
+
+    card.onclick = () => {
+      window.location.href = `profile.html?id=${v.id}`;
+    };
+
+    vendorList.appendChild(card);
+  });
+}
+
+// 🔥 LIVE FILTER EVENTS
+searchBox.addEventListener("input", () => render(allVendors));
+cityBox.addEventListener("input", () => render(allVendors));
+
+</script>
+
+</body>
+</html>

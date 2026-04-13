@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Registration - A2Z Shaddi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+   body {
+  height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+
+  background: url("https://images.unsplash.com/photo-1529651737248-dad5e287768e?q=80&w=1065&auto=format&fit=crop") 
+              no-repeat center/cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+/* This makes text readable + premium feel */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0,0,0,0.65),
+    rgba(255,105,180,0.25)
+  );
+  z-index: 0;
+}
+    .container {
+      width: 90%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      color: #fff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      margin-bottom: 15px;
+    }
+
+    .input-box input,
+    .input-box select,
+    .input-box textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 80px;
+      resize: none;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4b5c;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff2e44;
+    }
+.form-box {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.12);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  color: white;
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Become a Vendor 💍</h2>
+
+  <div class="input-box">
+    <label>Vendor Name</label>
+    <input type="text" id="name" placeholder="Enter name">
+  
+   <div class="input-box">
+     <label>Category</label>
+     <select id="category">
+      <option value="dj">DJ</option>
+      <option value="mehndi">Mehndi</option>
+      <option value="makeup">Makeup</option>
+      <option value="decor">Decor</option>
+      <option value="photography">Photography</option>
+      <option value="catering">Catering</option>
+     </select>
+    </div>
+  </div>
+
+
+
+  <div class="input-box">
+    <label>City</label>
+    <input type="text" id="city" placeholder="Enter city">
+  </div>
+
+  <div class="input-box">
+    <label>Price </label>
+    <input type="text" id="price" placeholder="e.g. ₹50,000">
+  </div>
+
+  <div class="input-box">
+    <label>Description</label>
+    <textarea id="desc" placeholder="Describe your service"></textarea>
+  </div>
+
+  <div class="input-box">
+    <label>Image URL</label>
+    <input type="text" id="imageUrl" placeholder="Paste image link here">
+  </div>
+
+  <button class="btn" onclick="submitVendor()">Register</button>
+</div>
+
+
+<!-- Firebase -->
+<<script type="module">
+import { db } from "./firebase.js";
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+window.submitVendor = async function () {
+  try {
+    const name = document.getElementById("name").value;
+    const category = document.getElementById("category").value;
+    const city = document.getElementById("city").value;
+    const price = document.getElementById("price").value;
+    const desc = document.getElementById("desc").value;
+    const imageUrl = document.getElementById("imageUrl").value;
+
+    // 🧪 TEST CHECK
+    console.log(name, category, city, price, desc, imageUrl);
+
+    if (!name || !category || !city || !price || !desc || !imageUrl) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    await addDoc(collection(db, "vendors"), {
+      name,
+      category,
+      city,
+      price,
+      desc,
+      imageUrl,
+      createdAt: new Date()
+    });
+
+    alert("Vendor Added Successfully 🎉");
+    location.reload();
+
+  } catch (error) {
+    console.error("ADD ERROR:", error);
+    alert(error.message);
+  }
+};
+</script>
+
+</body>
+</html>

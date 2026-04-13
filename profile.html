@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vendor Profile</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+}
+
+/* HERO */
+.hero {
+  height: 300px;
+  position: relative;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* PROFILE CARD */
+.profile-card {
+  max-width: 900px;
+  margin: -80px auto 20px;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* HEADER */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-header h2 {
+  font-size: 26px;
+}
+
+.price {
+  background: #ff4d6d;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* INFO */
+.info {
+  margin-top: 10px;
+  color: #666;
+}
+
+/* DESCRIPTION */
+.desc {
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.call {
+  background: #ff4d6d;
+  color: white;
+}
+
+.whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+/* GALLERY */
+.gallery {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO IMAGE -->
+<div class="hero">
+  <img id="heroImg" src="">
+</div>
+
+<!-- PROFILE -->
+<div class="profile-card">
+
+  <div class="profile-header">
+    <h2 id="name">Vendor Name</h2>
+    <div class="price" id="price">₹0</div>
+  </div>
+
+  <div class="info" id="city">City</div>
+
+  <p class="desc" id="desc">Description</p>
+
+  <div class="actions">
+    <button class="btn call">Call</button>
+    <button class="btn whatsapp">WhatsApp</button>
+  </div>
+
+</div>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery"></div>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { doc, getDoc } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// get id from url
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const docRef = doc(db, "vendors", id);
+const snap = await getDoc(docRef);
+
+if (snap.exists()) {
+  const v = snap.data();
+
+  const img = v.imageUrl || v.image;
+
+  document.getElementById("heroImg").src = img;
+  document.getElementById("name").innerText = v.name;
+  document.getElementById("price").innerText = "₹" + v.price;
+  document.getElementById("city").innerText = v.city;
+  document.getElementById("desc").innerText = v.desc;
+
+  // gallery (duplicate for now)
+  const gallery = document.getElementById("gallery");
+
+  for (let i = 0; i < 4; i++) {
+    const image = document.createElement("img");
+    image.src = img;
+    gallery.appendChild(image);
+  }
+
+}
+</script>
+
+</body>
+</html>

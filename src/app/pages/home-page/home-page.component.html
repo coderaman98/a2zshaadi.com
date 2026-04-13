@@ -1,0 +1,270 @@
+<main>
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Wedding planning made easier</p>
+        <h1>Find every wedding vendor in one trusted place.</h1>
+        <p class="hero-lead">
+          A2Z Shaadi is a wedding marketplace where couples can discover venues,
+          photographers, decorators, caterers, planners, bridal makeup artists, and more
+          across top wedding cities.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" routerLink="/signup">Start planning</a>
+          <a class="btn btn-secondary" routerLink="/vendor-register">List your business</a>
+        </div>
+
+        <div class="search-shell">
+          <form class="search-form">
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" type="text" placeholder="Delhi, Jaipur, Lucknow">
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category">
+                <option>Wedding Venue</option>
+                <option>Photographer</option>
+                <option>Makeup Artist</option>
+                <option>Decorator</option>
+                <option>Caterer</option>
+                <option>Planner</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="budget">Budget</label>
+              <select id="budget">
+                <option>Any budget</option>
+                <option>Under INR 50,000</option>
+                <option>INR 50,000 to 2 Lakh</option>
+                <option>Above INR 2 Lakh</option>
+              </select>
+            </div>
+
+            <a class="btn btn-primary" routerLink="/signup">Search vendors</a>
+          </form>
+        </div>
+
+        <div class="hero-tags">
+          <span class="tag">Verified vendor style</span>
+          <span class="tag">City-wise discovery</span>
+          <span class="tag">Marketplace-ready UI</span>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <article class="hero-preview-card">
+          <div class="hero-preview-image"></div>
+
+          <div class="hero-preview-content">
+            <div class="hero-preview-top">
+              <span>Featured vendor</span>
+              <strong>4.9 average rating</strong>
+            </div>
+
+            <div>
+              <h2>Royal Courtyard Jaipur</h2>
+              <p class="muted">
+                Palace-inspired destination venue with decor partnerships, guest rooms, and
+                curated celebration spaces.
+              </p>
+            </div>
+
+            <div class="vendor-points">
+              <div class="vendor-point">
+                <span>Guest capacity</span>
+                <strong>250 to 800 guests</strong>
+              </div>
+              <div class="vendor-point">
+                <span>Best for</span>
+                <strong>Wedding and reception</strong>
+              </div>
+            </div>
+
+            <div class="price-row">
+              <span class="price-pill">Starting at INR 3.5 Lakh</span>
+              <a class="text-link" routerLink="/vendor-register">Book a visit</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="floating-badge top">1200+ listed vendors</div>
+        <div class="floating-badge bottom">65+ wedding cities covered</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <strong>1200+</strong>
+          <span>Wedding vendors across categories</span>
+        </article>
+        <article class="metric-card">
+          <strong>65+</strong>
+          <span>Cities ready for marketplace discovery</span>
+        </article>
+        <article class="metric-card">
+          <strong>8</strong>
+          <span>Core categories couples browse most</span>
+        </article>
+        <article class="metric-card">
+          <strong>24/7</strong>
+          <span>Lead generation potential for vendors</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Popular categories</p>
+        <h2>Browse the wedding services couples search first.</h2>
+        <p>
+          The marketplace is structured so users can quickly move from city search to vendor
+          comparison, shortlisting, and inquiry.
+        </p>
+      </div>
+
+      <div class="card-grid category-grid">
+        <article class="info-card" *ngFor="let category of categories">
+          <span class="category-icon">{{ category.icon }}</span>
+          <h3>{{ category.title }}</h3>
+          <p>{{ category.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Featured vendors</p>
+        <h2>Profiles that feel premium and easy to compare.</h2>
+        <p>
+          Each listing highlights the city, category, rating, and pricing cues users need
+          before they send an inquiry.
+        </p>
+      </div>
+
+      <div class="vendor-grid">
+        <article class="vendor-card" *ngFor="let vendor of vendors">
+          <img class="vendor-card-image" [src]="vendor.image" [alt]="vendor.title">
+          <div class="vendor-card-body">
+            <div class="vendor-meta">
+              <span>{{ vendor.category }}</span>
+              <span>{{ vendor.rating }}</span>
+            </div>
+
+            <div>
+              <h3>{{ vendor.title }}</h3>
+              <p class="muted">{{ vendor.city }}</p>
+            </div>
+
+            <p class="quote">{{ vendor.summary }}</p>
+
+            <div class="price-row">
+              <span class="price-pill">{{ vendor.price }}</span>
+              <a class="text-link" routerLink="/signup">Send inquiry</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>A simple flow for couples and vendors.</h2>
+        <p>
+          This is designed like a modern wedding marketplace so discovery, evaluation, and
+          lead capture feel smooth from the first click.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <article class="info-card" *ngFor="let step of steps">
+          <span class="category-icon">Step</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">City collections</p>
+        <h2>Start with the city, then drill down into the right vendor mix.</h2>
+        <p>
+          The city pages can later expand into filters, real reviews, lead forms, and vendor
+          detail pages.
+        </p>
+      </div>
+
+      <div class="city-grid">
+        <article class="city-card" *ngFor="let city of cities">
+          <img class="city-card-image" [src]="city.image" [alt]="city.title">
+          <div class="city-card-body">
+            <h3>{{ city.title }}</h3>
+            <p>{{ city.description }}</p>
+            <div class="divider"></div>
+            <ul>
+              <li *ngFor="let item of city.highlights">{{ item }}</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Why this works</p>
+        <h2>A stronger front door for your wedding marketplace brand.</h2>
+        <p>
+          The design keeps the homepage conversion-focused while leaving space to add backend
+          features like authentication, vendor dashboards, search filters, and inquiry APIs.
+        </p>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card" *ngFor="let testimonial of testimonials">
+          <h3>Built for trust</h3>
+          <p>{{ testimonial.quote }}</p>
+          <footer>
+            <span>{{ testimonial.name }}</span>
+            <span>{{ testimonial.label }}</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div class="cta-band-inner">
+          <div>
+            <h2>Want vendors to join A2Z Shaadi?</h2>
+            <p>
+              Open registrations for photographers, venues, planners, decorators, caterers,
+              and makeup artists with one dedicated onboarding flow.
+            </p>
+          </div>
+
+          <a class="btn btn-secondary" routerLink="/vendor-register">Become a vendor partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
